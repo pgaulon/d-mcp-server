@@ -1,0 +1,19 @@
+services:
+  d-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: d-mcp-server:local
+    ports:
+      - "127.0.0.1:8083:8080"
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: '0.125'
+          memory: 128M
